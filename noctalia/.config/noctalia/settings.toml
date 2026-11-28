@@ -42,5 +42,17 @@ widget_order = [ "lockscreen-login-box@DP-3" ]
         show_unlock_hint = true
         show_weather = true
 
-[wallpaper.default]
-path = "/home/ashimpl/dotfiles/wallpapers/leaves.jpg"
+[wallpaper]
+directory = "/home/ashimpl/dotfiles/wallpapers"
+
+[wallpaper.automation]
+enabled = true
+interval_seconds = 86400  # once per day
+order = "random"
+recursive = false
+
+[hooks]
+wallpaper_changed = [ "matugen image --source-color-index 0 -m dark \"$NOCTALIA_WALLPAPER_PATH\"" ]
+
+[shell]
+polkit_agent = true  # password prompts for mounting drives, etc.
