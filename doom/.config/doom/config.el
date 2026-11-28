@@ -79,3 +79,9 @@
 ;; Press "jk" or "kj" quickly in insert mode to return to normal mode
 (after! evil-escape
   (setq evil-escape-key-sequence "jk"))
+
+;; Make ';' open the ex command line, the same as ':'
+;; Stop evil-snipe from claiming ';' and ',' for repeating f/t/s motions.
+;; This has to be set before evil-snipe loads, so it isn't wrapped in `after!'.
+(setq evil-snipe-override-evil-repeat-keys nil)
+(map! :nmv ";" #'evil-ex)
