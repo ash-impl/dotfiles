@@ -90,6 +90,29 @@
   ];
 
   programs.niri.enable = true;
+  programs.nix-ld.enable = true;
+
+  # Run downloaded AppImages (e.g. T3 Code desktop) directly: binfmt routes them
+  # through appimage-run, whose FHS env provides Electron's libs (gtk3, nss, mesa, libstdc++...).
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
+
+  # D-Bus Secret Service keyring (used by pass-cli, browsers, etc.).
+  # The niri module enables this too, but be explicit so it doesn't depend on that.
+  # greetd reuses the `login` PAM stack, so the keyring unlocks with your login password.
+  services.gnome.gnome-keyring.enable = true;
+
+  # Drives, trash, network shares and phones in Nautilus.
+  services.gvfs.enable = true;    # GIO virtual filesystem backends used by Nautilus
+  services.udisks2.enable = true; # disk detection and mounting without root
+  boot.supportedFilesystems.ntfs = true; # mount the Windows (NTFS) partitions
+
+  # Show the Linux partitions in Nautilus's sidebar (gvfs hides boot-time mounts by default).
+  # x-gvfs-* options are only read by gvfs; mount ignores them.
+  fileSystems."/".options = [ "x-gvfs-show" "x-gvfs-name=NixOS" ];
+  fileSystems."/home".options = [ "x-gvfs-show" "x-gvfs-name=Home%20(Linux)" ];
 
   programs.dconf.enable = true;
 
@@ -145,9 +168,11 @@
     firefox
     google-chrome
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.matugen.packages.${system}.default
     gnome-themes-extra
     greetd
     gtk3
+    librewolf
     libusb1
     nautilus
     papirus-icon-theme
@@ -162,25 +187,32 @@
     btop
     bat
     clang
+    cmake
     coreutils
     curl
-    emacs-pgtk
+    ((emacsPackagesFor emacs-pgtk).emacsWithPackages (epkgs: [
+      epkgs.vterm
+      epkgs.treesit-grammars.with-all-grammars
+    ]))
     eza
     fd
     fzf
     gcc
+    gdb
+    glibc
     git
     gnumake
     jq
     jujutsu
     just
-    opencode
+    libcxx
     pandoc
     pkg-config
     ripgrep
     shellcheck
     sqlite
     tree
+    typst
     unzip
     wget
     zellij
@@ -195,6 +227,7 @@
     waybar
     fuzzel
     mako
+    playerctl
     swaybg
     swayidle
     swaylock
@@ -221,7 +254,10 @@
 
   environment.sessionVariables = {
     GTK_THEME = "Adwaita-dark";
-    PATH = [ "$HOME/.config/emacs/bin" ];
+    # Store pass-cli's local key in gnome-keyring (Secret Service) instead of the
+    # kernel keyutils keyring, which denies access in this session.
+    PROTON_PASS_LINUX_KEYRING = "dbus";
+    PATH = [ "$HOME/.local/bin" "$HOME/.config/emacs/bin" ];
   };
 
   xdg.portal = {
@@ -261,7 +297,8 @@
   # List services that you want to enable:
 
   # Enable the OpenSSH daemon.
-  # services.openssh.enable = true;
+  services.openssh.enable = true;
+  services.playerctld.enable = true;
   
   security.rtkit.enable = true;
   services.pipewire = {
