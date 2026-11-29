@@ -152,6 +152,7 @@
           color-scheme = "prefer-dark";
           gtk-theme = "Adwaita-dark";
           icon-theme = "Papirus-Dark";
+          monospace-font-name = "JetBrainsMono Nerd Font 11";
         };
       };
     }
@@ -168,7 +169,7 @@
     firefox
     google-chrome
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
-    inputs.matugen.packages.${system}.default
+    inputs.matugen.packages.${pkgs.stdenv.hostPlatform.system}.default
     gnome-themes-extra
     greetd
     gtk3
@@ -190,10 +191,6 @@
     cmake
     coreutils
     curl
-    ((emacsPackagesFor emacs-pgtk).emacsWithPackages (epkgs: [
-      epkgs.vterm
-      epkgs.treesit-grammars.with-all-grammars
-    ]))
     eza
     fd
     fzf
@@ -275,11 +272,18 @@
   };
 
 
-  fonts.packages = with pkgs; [
-    nerd-fonts.jetbrains-mono
-    nerd-fonts.symbols-only
-    font-awesome
-  ];
+  fonts = {
+    packages = with pkgs; [
+      nerd-fonts.jetbrains-mono
+      nerd-fonts.symbols-only
+      font-awesome
+    ];
+
+    fontconfig.defaultFonts.monospace = [
+      "JetBrainsMono Nerd Font"
+      "Symbols Nerd Font Mono"
+    ];
+  };
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
@@ -289,12 +293,19 @@
   #   enableSSHSupport = true;
   # };
 
-  programs.neovim = {
-    enable = true;
-    defaultEditor = true;
-  };
+  programs.neovim.enable = true;
 
   # List services that you want to enable:
+
+  services.emacs = {
+    enable = true;
+    defaultEditor = true;
+    startWithGraphical = true;
+    package = (pkgs.emacsPackagesFor pkgs.emacs-pgtk).emacsWithPackages (epkgs: [
+      epkgs.vterm
+      epkgs.treesit-grammars.with-all-grammars
+    ]);
+  };
 
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
