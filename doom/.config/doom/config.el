@@ -84,3 +84,9 @@
 ;; This has to be set before evil-snipe loads, so it isn't wrapped in `after!'.
 (setq evil-snipe-override-evil-repeat-keys nil)
 (map! :nmv ";" #'evil-ex)
+
+;; Show a vertical ruler at column 80 in every buffer. The column is pinned to
+;; 80 rather than following `fill-column', so modes that change `fill-column'
+;; (e.g. git commit messages use 72) don't move the line.
+(setq-default display-fill-column-indicator-column 80)
+(global-display-fill-column-indicator-mode +1)
