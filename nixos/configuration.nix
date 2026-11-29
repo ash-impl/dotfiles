@@ -76,7 +76,6 @@
     isNormalUser = true;
     description = "ashimpl";
     extraGroups = [ "networkmanager" "wheel" "plugdev" ];
-    packages = with pkgs; [];
   };
   
   users.groups.plugdev = {};
