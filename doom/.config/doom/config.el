@@ -94,3 +94,16 @@
 ;; (e.g. git commit messages use 72) don't move the line.
 (setq-default display-fill-column-indicator-column 80)
 (global-display-fill-column-indicator-mode +1)
+
+(add-hook 'org-mode-hook #'org-modern-mode)
+
+(after! org-modern
+  (setq org-modern-star '("◉" "○" "✸" "✿")))
+
+(after! org
+  (setq org-auto-align-tags nil
+        org-tags-column 0
+        org-fold-catch-invisible-edits 'show-and-error
+        org-special-ctrl-a/e t
+        org-insert-heading-respect-content t
+        org-hide-emphasis-markers t))
