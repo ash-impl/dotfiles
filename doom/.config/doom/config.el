@@ -107,3 +107,12 @@
         org-special-ctrl-a/e t
         org-insert-heading-respect-content t
         org-hide-emphasis-markers t))
+
+;; Turn on Inlay hints
+(after! lsp-mode
+  (setq lsp-inlay-hint-enable t))
+
+(after! lsp-rust
+  (setq lsp-rust-analyzer-display-chaining-hints t
+        lsp-rust-analyzer-display-parameter-hints t
+        lsp-rust-analyzer-display-closure-return-type-hints t))
