@@ -46,7 +46,11 @@
     };
   };
 
-  outputs = inputs@{ self, nixpkgs, lanzaboote, ...}: {
+  # One entry per machine, named after its hostname so `nixos-rebuild --flake .`
+  # picks it automatically. Each machine's hardware config is read from its own
+  # /etc/nixos/hardware-configuration.nix (rebuild with --impure).
+  # Add ./secureboot.nix to a machine's modules to opt in to Lanzaboote.
+  outputs = inputs@{ self, nixpkgs, ...}: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = {
@@ -55,8 +59,18 @@
 
       modules = [
         ./configuration.nix
-        lanzaboote.nixosModules.lanzaboote
+        ./secureboot.nix # dual-boot with Windows: anti-cheat needs Secure Boot
       ];
     };
+
+    # Example machine without Secure Boot:
+    # nixosConfigurations.laptop = nixpkgs.lib.nixosSystem {
+    #   system = "x86_64-linux";
+    #   specialArgs = { inherit inputs; };
+    #   modules = [
+    #     ./configuration.nix
+    #     { networking.hostName = "laptop"; }
+    #   ];
+    # };
   };
 }
