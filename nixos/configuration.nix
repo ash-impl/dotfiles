@@ -129,7 +129,7 @@
   };
 
   programs.zsh.interactiveShellInit = ''
-    if [[ -z "$ZELLIJ" && -n "$PS1" ]]; then
+    if [[ -z "$ZELLIJ" && -o interactive && -o shinstdin && -t 0 && -t 1 && "$TERM" != "dumb" ]]; then
       exec zellij
     fi
   '';
