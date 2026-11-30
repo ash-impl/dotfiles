@@ -300,8 +300,18 @@
     ]);
   };
 
-  # Enable the OpenSSH daemon.
-  services.openssh.enable = true;
+  # OpenSSH server: off until remote access is needed. When enabling, use
+  # key-only auth (add the key and test it before disabling passwords):
+  # services.openssh = {
+  #   enable = true;
+  #   settings = {
+  #     PasswordAuthentication = false;
+  #     KbdInteractiveAuthentication = false;
+  #     PermitRootLogin = "no";
+  #   };
+  # };
+  # users.users.ashimpl.openssh.authorizedKeys.keys = [ "ssh-ed25519 AAAA... user@host" ];
+  services.openssh.enable = false;
   services.playerctld.enable = true;
   
   security.rtkit.enable = true;
