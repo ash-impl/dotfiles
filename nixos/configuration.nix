@@ -312,6 +312,17 @@
   # };
   # users.users.ashimpl.openssh.authorizedKeys.keys = [ "ssh-ed25519 AAAA... user@host" ];
   services.openssh.enable = false;
+
+  # Tailscale. First run: `sudo tailscale up` and log in via the printed URL.
+  services.tailscale = {
+    enable = true;
+    openFirewall = true; # UDP 41641 for direct (non-DERP) connections
+  };
+  # Make tailscaled manage nftables rules directly instead of guessing.
+  systemd.services.tailscaled.serviceConfig.Environment = [
+    "TS_DEBUG_FIREWALL_MODE=nftables"
+  ];
+
   services.playerctld.enable = true;
   
   security.rtkit.enable = true;
@@ -334,6 +345,11 @@
   SUBSYSTEMS=="usb", ATTRS{idVendor}=="3297", MODE:="0666", SYMLINK+="ignition_dfu", GROUP="plugdev"
   SUBSYSTEMS=="usb", ATTRS{idVendor}=="3297", MODE="0666", GROUP="plugdev"
 '';
+
+  # Firewall uses the nftables backend instead of legacy iptables.
+  networking.nftables.enable = true;
+  # Trust traffic arriving over the tailnet; access is governed by Tailscale ACLs.
+  networking.firewall.trustedInterfaces = [ config.services.tailscale.interfaceName ];
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
