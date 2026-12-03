@@ -10,7 +10,7 @@
 {
   imports = [ inputs.lanzaboote.nixosModules.lanzaboote ];
 
-  # Lanzaboote replaces systemd-boot (it still honours configurationLimit).
+  # Lanzaboote replaces systemd-boot.
   boot.loader.systemd-boot.enable = lib.mkForce false;
   boot.lanzaboote = {
     enable = true;
