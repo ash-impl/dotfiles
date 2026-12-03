@@ -375,7 +375,8 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
-    Super+T hotkey-overlay-title="Open a Terminal: ghostty" { spawn "ghostty"; }
+    // rex-rune lives in the user's nix profile, which niri's PATH may not include.
+    Super+T hotkey-overlay-title="Open a Terminal: rex-rune (or ghostty)" { spawn-sh r#"PATH="$HOME/.nix-profile/bin:$PATH"; if command -v rex-rune >/dev/null 2>&1; then exec rex-rune; else exec ghostty; fi"#; }
     Super+A hotkey-overlay-title="Open T3 Code" { spawn-sh "T3-Code-x86_64.AppImage; true"; }
     Super+B hotkey-overlay-title="Open a Browser: LibreWolf" { spawn "librewolf"; }
     Super+P hotkey-overlay-title="Open Emacs" { spawn "emacsclient" "-c" "-a" "emacs"; }
