@@ -1,6 +1,6 @@
 font-family = JetBrainsMono Nerd Font
 font-size = 12
 theme = matugen
-background-opacity = 0.9
+# Compositor window rules set the transparency.
 
 shell-integration = zsh
