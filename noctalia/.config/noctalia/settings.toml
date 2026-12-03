@@ -56,3 +56,21 @@ wallpaper_changed = [ "matugen image --source-color-index 0 -m dark \"$NOCTALIA_
 
 [shell]
 polkit_agent = true  # password prompts for mounting drives, etc.
+settings_window_translucent = true
+
+# Copy wallpaper, palette and monitor layout to the greeter when they change.
+[shell.greeter_sync]
+auto_sync = true
+
+# Below 1.0 so the compositor blur shows through.
+[bar.default]
+background_opacity = 0.75
+
+[dock]
+background_opacity = 0.75
+
+[notification]
+background_opacity = 0.85
+
+[osd]
+background_opacity = 0.85

@@ -9,6 +9,9 @@
     [ # Include the results of the hardware scan.
       /etc/nixos/hardware-configuration.nix
       inputs.noctalia.nixosModules.default
+      inputs.luciole.nixosModules.default
+      inputs.umbriel.nixosModules.default
+      inputs.noctalia-greeter.nixosModules.default
     ];
 
   # Bootloader. Hosts that need Secure Boot add ./secureboot.nix (Lanzaboote).
@@ -45,14 +48,18 @@
   };
 
   
+  # The noctalia-greeter module sets the greetd command.
   services.greetd = {
     enable = true;
-    settings = {
-      default_session = {
-        command = "${pkgs.tuigreet}/bin/tuigreet --cmd niri-session";
-        user = "greeter";
-      };
-    };
+    settings.default_session.user = "greeter";
+  };
+
+  # Login screen with a session picker. Without session.default, it opens
+  # the last session used.
+  services.displayManager.noctalia-greeter = {
+    enable = true;
+    passwordless-sync-users = [ "ashimpl" ]; # Noctalia syncs without a password prompt
+    settings.keyboard.layout = "us";
   };
 
   hardware.bluetooth = {
@@ -133,6 +140,12 @@
     recommendedServices.enable = true;
   };
 
+  # File manager, bound to Super+E.
+  programs.luciole.enable = true;
+
+  # Wayland compositor, a second login session next to niri.
+  programs.umbriel.enable = true;
+
   programs.dconf.profiles.user.databases = [
     {
       settings = {
@@ -168,7 +181,6 @@
     pavucontrol
     starship
     stow
-    tuigreet
     webkitgtk_4_1
 
     # General Dev tools
@@ -216,6 +228,7 @@
     swayidle
     swaylock
     xwayland-satellite
+    xwayland # Umbriel starts Xwayland itself
     wl-clipboard
     grim
     slurp

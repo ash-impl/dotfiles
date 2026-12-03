@@ -353,10 +353,16 @@ window-rule {
     draw-border-with-background false
 }
 
-// Keep Ghostty's translucent background clean when focused too
+// Ghostty has no background-opacity, so its transparency comes from these rules.
 window-rule {
     match app-id=r#"^com\.mitchellh\.ghostty$"#
+    opacity 0.90
     draw-border-with-background false
+}
+
+window-rule {
+    match app-id=r#"^com\.mitchellh\.ghostty$"# is-focused=false
+    opacity 0.81
 }
 
 binds {
@@ -381,7 +387,7 @@ binds {
     Super+A hotkey-overlay-title="Open T3 Code" { spawn-sh "T3-Code-x86_64.AppImage; true"; }
     Super+B hotkey-overlay-title="Open a Browser: LibreWolf" { spawn "librewolf"; }
     Super+P hotkey-overlay-title="Open Emacs" { spawn "emacsclient" "-c" "-a" "emacs"; }
-    Super+E hotkey-overlay-title="Open File Manager: nautilus" { spawn "nautilus"; }
+    Super+E hotkey-overlay-title="Open File Manager: luciole" { spawn "luciole"; }
     Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
 

@@ -13,6 +13,11 @@ post_hook = "pkill -SIGUSR2 ghostty || true"
 input_path = "~/.config/matugen/templates/niri-colors.kdl"
 output_path = "~/.config/niri/colors.kdl"
 
+[templates.umbriel]
+input_path = "~/.config/matugen/templates/umbriel-colors.toml"
+output_path = "~/.config/umbriel/colors.toml"
+post_hook = "umbriel msg config-reload >/dev/null 2>&1 || true"
+
 [templates.gtk3]
 input_path = "~/.config/matugen/templates/gtk-colors.css"
 output_path = "~/.config/gtk-3.0/gtk.css"
