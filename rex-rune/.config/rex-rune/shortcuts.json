@@ -1,0 +1,26 @@
+{
+  "shortcuts": [
+    {"keys": "alt+h",     "action": "pane.focus", "args": {"direction": "left"}},
+    {"keys": "alt+j",     "action": "pane.focus", "args": {"direction": "down"}},
+    {"keys": "alt+k",     "action": "pane.focus", "args": {"direction": "up"}},
+    {"keys": "alt+l",     "action": "pane.focus", "args": {"direction": "right"}},
+    {"keys": "alt+left",  "action": "pane.focus", "args": {"direction": "left"}},
+    {"keys": "alt+down",  "action": "pane.focus", "args": {"direction": "down"}},
+    {"keys": "alt+up",    "action": "pane.focus", "args": {"direction": "up"}},
+    {"keys": "alt+right", "action": "pane.focus", "args": {"direction": "right"}},
+    {"keys": "alt+n",     "action": "pane.split", "args": {"direction": "best_fit"}},
+
+    {"keys": "ctrl+p>d", "action": "pane.split", "args": {"direction": "down"}},
+    {"keys": "ctrl+p>r", "action": "pane.split", "args": {"direction": "right"}},
+    {"keys": "ctrl+p>n", "action": "pane.split", "args": {"direction": "best_fit"}},
+    {"keys": "ctrl+p>x", "action": "pane.close"},
+    {"keys": "ctrl+p>f", "action": "pane.zoom"},
+    {"keys": "ctrl+p>c", "action": "pane.rename"},
+    {"keys": "ctrl+p>p", "action": "pane.focus_next"},
+    {"keys": "ctrl+p>h", "action": "pane.focus", "args": {"direction": "left"}},
+    {"keys": "ctrl+p>j", "action": "pane.focus", "args": {"direction": "down"}},
+    {"keys": "ctrl+p>k", "action": "pane.focus", "args": {"direction": "up"}},
+    {"keys": "ctrl+p>l", "action": "pane.focus", "args": {"direction": "right"}},
+    {"keys": "ctrl+p>ctrl+p", "action": "pane.send_key", "args": {"key": "ctrl+p"}}
+  ]
+}
