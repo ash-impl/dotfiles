@@ -12,12 +12,12 @@
       inputs.luciole.nixosModules.default
       inputs.umbriel.nixosModules.default
       inputs.noctalia-greeter.nixosModules.default
+      inputs.nix-index-database.nixosModules.nix-index
     ];
 
   # Bootloader. Hosts that need Secure Boot add ./secureboot.nix (Lanzaboote).
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
-  boot.loader.systemd-boot.configurationLimit = 2;
 
   networking.hostName = lib.mkDefault "nixos"; # Define your hostname (overridable per host in flake.nix).
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
@@ -135,6 +135,20 @@
     enableZshIntegration = true;
   };
 
+  # `nh os switch --impure` rebuilds this flake and lists changed packages.
+  programs.nh = {
+    enable = true;
+    flake = "/home/ashimpl/dotfiles/nixos";
+    clean = {
+      enable = true;
+      extraArgs = "--keep-since 7d --keep 3";
+    };
+  };
+
+  # `, <program>` runs a program from nixpkgs without installing it. Unknown
+  # commands in zsh print the package that provides them.
+  programs.nix-index-database.comma.enable = true;
+
   programs.noctalia = {
     enable = true;
     recommendedServices.enable = true;
@@ -200,6 +214,7 @@
     gnumake
     jq
     jujutsu
+    difftastic
     just
     libcxx
     pandoc
@@ -219,14 +234,8 @@
     # Editors and terminal
     ghostty
 
-    # Niri Desktop utils
-    waybar
-    fuzzel
-    mako
+    # Desktop utils. Noctalia is the bar, launcher, notifications, lock screen and idle manager.
     playerctl
-    swaybg
-    swayidle
-    swaylock
     xwayland-satellite
     xwayland # Umbriel starts Xwayland itself
     wl-clipboard

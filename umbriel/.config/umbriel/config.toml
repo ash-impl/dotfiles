@@ -121,12 +121,6 @@ blur_popups = true
 match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
 blur_optimized = false
 
-# fuzzel
-[[layer_rule]]
-match.namespace = "^launcher$"
-blur = true
-blur_optimized = false
-
 # ==============================================================================
 # Keybinds. This table replaces the built-in binds. Spawn commands run in a shell.
 
@@ -140,8 +134,8 @@ blur_optimized = false
 "Super+B" = { action = "spawn librewolf", repeat = false }
 "Super+P" = { action = "spawn emacsclient -c -a emacs", repeat = false }
 "Super+E" = { action = "spawn luciole", repeat = false }
-"Mod+D" = { action = "spawn fuzzel", repeat = false }
-"Super+Alt+L" = { action = "spawn swaylock", repeat = false }
+"Mod+D" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Super+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false }
 "Super+Alt+S" = { action = "spawn pkill orca || exec orca", allow_when_locked = true, repeat = false }
 
 # Media, volume and brightness. Noctalia shows an OSD for each.

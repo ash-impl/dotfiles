@@ -395,8 +395,8 @@ binds {
     Super+B hotkey-overlay-title="Open a Browser: LibreWolf" { spawn "librewolf"; }
     Super+P hotkey-overlay-title="Open Emacs" { spawn "emacsclient" "-c" "-a" "emacs"; }
     Super+E hotkey-overlay-title="Open File Manager: luciole" { spawn "luciole"; }
-    Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
-    Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
+    Mod+D hotkey-overlay-title="Run an Application: Noctalia" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+    Super+Alt+L hotkey-overlay-title="Lock the Screen: Noctalia" { spawn "noctalia" "msg" "session" "lock"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
