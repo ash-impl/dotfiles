@@ -112,6 +112,9 @@
 (after! lsp-mode
   (setq lsp-inlay-hint-enable t))
 
+;; Doom hides Flycheck's popup while lsp-ui's sideline is on; turn the sideline off.
+(setq lsp-ui-sideline-enable nil)
+
 (after! lsp-rust
   (setq lsp-rust-analyzer-display-chaining-hints t
         lsp-rust-analyzer-display-parameter-hints t
