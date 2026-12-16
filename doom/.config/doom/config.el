@@ -115,6 +115,13 @@
 ;; Doom hides Flycheck's popup while lsp-ui's sideline is on; turn the sideline off.
 (setq lsp-ui-sideline-enable nil)
 
+;; The emacs systemd user service doesn't inherit the login shell's PATH, so
+;; rustup's proxies (rust-analyzer, cargo, rustc) in ~/.cargo/bin aren't found.
+(let ((cargo-bin (expand-file-name "~/.cargo/bin")))
+  (when (file-directory-p cargo-bin)
+    (add-to-list 'exec-path cargo-bin)
+    (setenv "PATH" (concat cargo-bin path-separator (getenv "PATH")))))
+
 (after! lsp-rust
   (setq lsp-rust-analyzer-display-chaining-hints t
         lsp-rust-analyzer-display-parameter-hints t

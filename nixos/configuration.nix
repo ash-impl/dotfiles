@@ -19,6 +19,8 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
+  boot.kernelPackages = pkgs.linuxPackages_latest;
+
   networking.hostName = lib.mkDefault "nixos"; # Define your hostname (overridable per host in flake.nix).
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
@@ -213,6 +215,7 @@
     git
     gnumake
     jq
+    tree-sitter
     jujutsu
     difftastic
     just
@@ -233,6 +236,7 @@
   
     # Editors and terminal
     ghostty
+    zed-editor
 
     # Desktop utils. Noctalia is the bar, launcher, notifications, lock screen and idle manager.
     playerctl
@@ -241,16 +245,6 @@
     wl-clipboard
     grim
     slurp
-
-    # Node
-    nodejs
-
-    # Rust
-    rustc
-    cargo
-    rust-analyzer
-    rustfmt
-    clippy
 
     # Language servers
     nixd
@@ -263,7 +257,7 @@
     # Store pass-cli's local key in gnome-keyring (Secret Service) instead of the
     # kernel keyutils keyring, which denies access in this session.
     PROTON_PASS_LINUX_KEYRING = "dbus";
-    PATH = [ "$HOME/.local/bin" "$HOME/.config/emacs/bin" ];
+    PATH = [ "$HOME/.local/bin" "$HOME/.config/emacs/bin" "$HOME/.cargo/bin"];
   };
 
   xdg.portal = {
@@ -301,6 +295,12 @@
   #   enable = true;
   #   enableSSHSupport = true;
   # };
+
+  nixpkgs.overlays = [
+    (final: prev:
+      let nvimPkgs = inputs.nixpkgs-neovim.legacyPackages.${prev.stdenv.hostPlatform.system};
+      in { inherit (nvimPkgs) neovim-unwrapped wrapNeovim; })
+  ];
 
   programs.neovim.enable = true;
 

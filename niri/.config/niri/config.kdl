@@ -391,7 +391,7 @@ binds {
     // rex-rune lives in the user's nix profile, which niri's PATH may not include.
     Super+T hotkey-overlay-title="Open a Terminal: rex-rune" { spawn-sh r#"PATH="$HOME/.nix-profile/bin:$PATH" exec rex-rune"#; }
     Super+Shift+T hotkey-overlay-title="Open a Terminal: ghostty" { spawn "ghostty"; }
-    Super+A hotkey-overlay-title="Open T3 Code" { spawn-sh "T3-Code-x86_64.AppImage; true"; }
+    Super+A hotkey-overlay-title="Open T3 Code" { spawn "t3code-desktop"; }
     Super+B hotkey-overlay-title="Open a Browser: LibreWolf" { spawn "librewolf"; }
     Super+P hotkey-overlay-title="Open Emacs" { spawn "emacsclient" "-c" "-a" "emacs"; }
     Super+E hotkey-overlay-title="Open File Manager: luciole" { spawn "luciole"; }

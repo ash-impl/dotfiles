@@ -130,7 +130,7 @@ blur_optimized = false
 # Applications
 "Super+T" = { action = "spawn PATH=\"$HOME/.nix-profile/bin:$PATH\" exec rex-rune", repeat = false }
 "Super+Shift+T" = { action = "spawn ghostty", repeat = false }
-"Super+A" = { action = "spawn T3-Code-x86_64.AppImage; true", repeat = false }
+"Super+A" = { action = "spawn PATH=\"$HOME/.nix-profile/bin:$PATH\" exec t3code-desktop", repeat = false }
 "Super+B" = { action = "spawn librewolf", repeat = false }
 "Super+P" = { action = "spawn emacsclient -c -a emacs", repeat = false }
 "Super+E" = { action = "spawn luciole", repeat = false }
